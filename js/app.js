@@ -169,36 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- Notice Link Override (Price Image Popup) ---
-    // Target all links pointing to notice.html (flexible match)
-    const noticeLinks = document.querySelectorAll('a[href*="notice.html"]');
-    const priceImgPath = './images/academy/200_price.webp';
-
-    console.log(`[App.js] Found ${noticeLinks.length} notice links.`);
-
-    noticeLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault(); // Prevent Navigation
-            console.log('[App.js] Notice link clicked.');
-
-            if (lightbox && lightboxImg) {
-                // Force styles ensuring visibility
-                lightbox.style.display = 'flex';
-                lightbox.style.zIndex = '99999'; // Force High Z-Index
-                lightbox.style.position = 'fixed';
-                lightbox.style.top = '0';
-                lightbox.style.left = '0';
-                lightbox.style.width = '100%';
-                lightbox.style.height = '100%';
-                lightbox.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
-
-                lightboxImg.src = priceImgPath;
-                console.log(`[App.js] Lightbox opened with: ${priceImgPath}`);
-            } else {
-                console.error('[App.js] Lightbox elements missing!');
-            }
-        });
-    });
+    // (12-03) 공지 메뉴는 교습비 그림 팝업 대신 notice.html 페이지로 이동 — 덮어쓰기 없앰
     // --- Mobile Circular Menu Logic ---
     const mobileMenuTrigger = document.getElementById('mobileMenuTrigger');
     const circularMenuItems = document.getElementById('circularMenuItems');
